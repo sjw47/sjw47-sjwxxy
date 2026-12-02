@@ -1,0 +1,31 @@
+PASS | localhost 是安全上下文 | http:
+PASS | 通道识别为 Web 通知 | cap=web
+PASS | 网站模式已启用 | 
+PASS | 状态行不再谎报「顶部不会弹」 | 通道：Web 通知 · 权限：已允许 · ✅ 浏览器通知已授权，点②即可弹到系统通知栏
+PASS | 状态行给出浏览器通知指引 | 
+PASS | 权限已允许 | granted
+PASS | 28 个页面 / 聊天容器在 | pages=28
+PASS | 内联 sw.js 源码完整 | 3136
+PASS | 5 个静态资源全部 200 | {"manifest.webmanifest": 200, "icon-192.png": 200, "icon-512.png": 200, "sw.js": 200, "diag.html": 200}
+PASS | manifest 图标为相对路径 | ./index.html
+PASS | Service Worker 注册成功且作用域正确 | {"scope": "http://localhost:8875/", "ctrl": true, "ready": true}
+PASS | SW 已接管页面 | 
+PASS | 图标解析为同源绝对 URL | http://localhost:8875/icon-192.png
+PASS | 点②走 Web 通知通道（真实 Notification） | via=web
+PASS | stub 下 via=web | web
+PASS | 通知标题带 ✉️ 且正文非空 | [{"title": "✉️ TA", "body": "你是不是忘了写作业？", "icon": "http://localhost:8875/icon-192.png"}]
+PASS | 通知带上同源图标 | [{"title": "✉️ TA", "body": "你是不是忘了写作业？", "icon": "http://localhost:8875/icon-192.png"}]
+PASS | 授权后状态行显示 ✅ | 通道：Web 通知 · 权限：已允许 · ✅ 浏览器通知已授权，点②即可弹到系统通知栏
+PASS | 网站模式隐藏 APK 签名/延迟/闹钟行 | {"sig": "none", "delay": "none", "alarm": "none", "apk": "none", "diag": "none", "probe": "none", "foot": "none", "help": "block", "title": "🔔 系统消息提醒（浏览器通知）", "leave": "关闭页面前补发一条", "period": "提醒间隔（分钟）"}
+PASS | 网站模式隐藏 ③/④ 桥体检按钮 | 
+PASS | 网站模式显示浏览器通知说明 | block
+PASS | 卡片标题/文案改为网站口径 | 🔔 系统消息提醒（浏览器通知） | 关闭页面前补发一条 | 提醒间隔（分钟）
+PASS | 发送后我的气泡立刻上屏 | 0→1
+PASS | 子目录部署通道仍为 web | web
+PASS | 子目录图标路径正确 | http://localhost:8876/site/icon-192.png
+PASS | 子目录状态行无误导 | 
+PASS | 子目录 SW 作用域限定在 /site/ | http://localhost:8876/site/
+PASS | file:// 状态行提示用启动脚本 | 通道：Web 通知 · 权限：已允许 · ⚠️ 当前是双击打开(file://)，通知不可用；请用「启动网站」脚本
+PASS | 全程无 JS 报错 | 
+
+29/29 PASS
