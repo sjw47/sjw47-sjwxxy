@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网站环境诊断</title><style>body{font:15px/1.7 system-ui;padding:18px;background:#faf7fb;color:#3a3340}
+.ok{color:#1a8a55}.bad{color:#c0392b}.box{background:#fff;border-radius:14px;padding:14px;margin:10px 0}</style></head>
+<body><h2>网站环境诊断</h2><div id="out" class="box">检测中…</div>
+<script>
+const L=[];const p=(v)=>v?'<b class="ok">✅</b>':'<b class="bad">❌</b>';
+L.push('地址：<code>'+location.href+'</code>');
+L.push('协议：'+location.protocol+' '+p(/^https?:/.test(location.protocol))+'（file:// 不行）');
+L.push('安全上下文：'+String(!!window.isSecureContext)+' '+p(window.isSecureContext));
+L.push('浏览器通知 API：'+(typeof Notification!=='undefined'?'有':'无')+' '+p(typeof Notification!=='undefined'));
+if(typeof Notification!=='undefined')L.push('通知权限：<b>'+Notification.permission+'</b> '+p(Notification.permission==='granted'));
+L.push('Service Worker：'+(navigator.serviceWorker?'可用':'无')+' '+p(!!navigator.serviceWorker));
+L.push('localStorage：'+(function(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return '可用'}catch(e){return '不可用'}})());
+L.push('IndexedDB：'+(!!window.indexedDB?'可用':'无')+' '+p(!!window.indexedDB));
+L.push('原生桥 WebToApp：'+(window.WebToApp?'有（APK）':'无（正常，网站模式不需要）'));
+L.push('');
+L.push('<b>结论</b>：全部绿色 → 回 index.html，设置里点①允许通知，再点②测试。');
+L.push('若「安全上下文」为 ❌：不要用 192.168.x.x 局域网地址，用 localhost 或部署成 HTTPS。');
+document.getElementById('out').innerHTML=L.join('<br>');
+</script></body></html>
